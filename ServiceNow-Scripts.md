@@ -1,1 +1,0 @@
-I will be sharing some real-time ServiceNow scripting scenarios
