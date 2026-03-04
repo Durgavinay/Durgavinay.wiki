@@ -1,0 +1,27 @@
+Validate a field to start with a certain format<br>
+1)Client Script
+
+Type: OnChange ||
+Applies on Catalog Item: True ||
+Ui Type: All
+
+## **Script:**
+
+function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading || !newValue) {
+        return;
+    }
+
+    var now = new Date();
+    var year = now.getFullYear().toString().slice(-2); // last 2 digits
+    var month = ('0' + (now.getMonth() + 1)).slice(-2);
+
+    var expectedPrefix = year + '.' + month;
+
+    if (!newValue.startsWith(expectedPrefix)) {
+        alert('Field value must be in the given format:' + expectedPrefix);
+        g_form.clearValue('your_field');
+        g_form.showFieldMsg('your_field', 'Field must start with the current year ' + expectedPrefix);
+
+    }
+}
