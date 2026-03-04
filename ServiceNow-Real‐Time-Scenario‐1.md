@@ -11,18 +11,18 @@ Advanced >> Script
 
 ***
 
-`(function executeRule(current, g_scratchpad) {`
-    `g_scratchpad.isApprover = 'false';`
-    `// Query the sysapproval_approver table for the current RITM`
-    `var approvalGR = new GlideRecord('sysapproval_approver');`
-    `approvalGR.addQuery('sysapproval', current.request_item); // 'sysapproval' links to the RITM sys_id`
-    `approvalGR.addQuery('approver', gs.getUserID()); // Check if current user is an approver`
-    `approvalGR.query();`
+```(function executeRule(current, g_scratchpad) {```
+    ```g_scratchpad.isApprover = 'false';```
+    ```// Query the sysapproval_approver table for the current RITM```
+    ```var approvalGR = new GlideRecord('sysapproval_approver');```
+    ```approvalGR.addQuery('sysapproval', current.request_item); // 'sysapproval' links to the RITM sys_id```
+    ```approvalGR.addQuery('approver', gs.getUserID()); // Check if current user is an approver```
+    ```approvalGR.query();```
     
-    `if (approvalGR.next()) {`
-        `g_scratchpad.isApprover = 'true';`
-    `}`
-`})(current, g_scratchpad);`
+    ```if (approvalGR.next()) {```
+        ```g_scratchpad.isApprover = 'true';```
+    ```}```
+```})(current, g_scratchpad);```
 
 ***
 **Client Script:**
