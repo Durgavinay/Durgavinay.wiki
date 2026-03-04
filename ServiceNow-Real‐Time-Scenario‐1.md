@@ -1,13 +1,15 @@
 How to make a catalog variable editable only for the approvers
 
-1)Display business rule
+1)Display business rule<br>
 2)Client Script
 
-**Display Business Rule:**
-Table: sc_task
-Advanced: True
-When to run: Display
-Advanced >> Script
+**Display Business Rule:**<br>
+Table: sc_task ||
+Advanced: True ||
+When to run: Display ||
+Advanced >> Script<br>
+***
+
 `(function executeRule(current, g_scratchpad) {
     g_scratchpad.isApprover = 'false';
     
@@ -20,14 +22,14 @@ Advanced >> Script
     if (approvalGR.next()) {
         g_scratchpad.isApprover = 'true';
     }
-})(current, g_scratchpad);
+})(current, g_scratchpad);<br><br><br>
 `
 **Client Script:**
-Type: OnLoad
-UI Type: All
-Applies to catalog Task: True
+Type: OnLoad ||
+UI Type: All ||
+Applies to catalog Task: True <br>
 
-Script:
+Script:<br>
 `function onLoad() {
     // Check the value passed from the Display Business Rule
 	g_form.setReadOnly('your_field', true);
